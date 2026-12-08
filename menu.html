@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menú Editorial — Turno Día y Turno Noche</title>
+  <title>DobleD — Menú</title>
 
-  <!-- Google Fonts: Tipografía editorial cálida (Día), display urbano (Noche) y sans-serif tabular -->
+  <!-- Google Fonts: Display urbano bold + sans-serif limpia con números tabulares -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet"
   />
 
@@ -18,19 +18,6 @@
        VARIABLES DE DISEÑO (Edita colores o tipografía aquí sin romper el layout)
        ========================================================================= */
     :root {
-      /* Página 1 — Turno Día (Comida Corrida) */
-      --day-bg: #FAF6F0;
-      --day-surface: #F3ECE1;
-      --day-surface-strong: #EDE3D3;
-      --day-text: #2B2118;
-      --day-muted: #5C4D40;
-      --day-accent: #B84A27;
-      --day-olive: #3E5C3A;
-      --day-rule: rgba(43, 33, 24, 0.14);
-      --day-accent-soft: rgba(184, 74, 39, 0.08);
-      --day-olive-soft: rgba(62, 92, 58, 0.10);
-
-      /* Página 2 — Turno Noche (Comida Rápida Artesanal) */
       --night-bg: #1C1C1E;
       --night-surface: #252528;
       --night-surface-alt: #2C2C30;
@@ -39,11 +26,7 @@
       --night-accent: #EAB308;
       --night-ember: #D94E28;
       --night-rule: rgba(245, 242, 235, 0.14);
-      --night-accent-soft: rgba(234, 179, 8, 0.12);
-      --night-ember-soft: rgba(217, 78, 40, 0.14);
 
-      /* Familias tipográficas */
-      --font-serif: 'Fraunces', Georgia, serif;
       --font-urban: 'Barlow Condensed', 'Arial Narrow', sans-serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -71,528 +54,107 @@
 
     body {
       font-family: var(--font-sans);
-      background: #E5E1DA;
-      color: #2B2118;
-      padding: 28px 16px 48px;
+      background: #141416;
+      color: var(--night-text);
+      padding: 24px 16px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
+      gap: 20px;
     }
 
     /* Barra superior solo para pantalla (oculta al imprimir o exportar PDF) */
     .no-print {
       width: 100%;
       max-width: var(--page-width);
-      background: #FFFFFF;
-      border: 1px solid rgba(43, 33, 24, 0.12);
+      background: rgba(37, 37, 40, 0.94);
+      border: 1px solid rgba(234, 179, 8, 0.28);
       border-radius: 12px;
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     .toolbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-nav a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--night-text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(245, 242, 235, 0.07);
+      border: 1px solid rgba(245, 242, 235, 0.14);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toolbar-nav a:hover {
+      background: rgba(234, 179, 8, 0.16);
+      border-color: rgba(234, 179, 8, 0.45);
+    }
+
+    .toolbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .toolbar-nav a {
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      color: #2B2118;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #F5F2EB;
-      border: 1px solid rgba(43, 33, 24, 0.12);
-      transition: background 0.15s ease;
-    }
-
-    .toolbar-nav a:hover {
-      background: #EAE4D8;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
     .print-tip {
-      font-size: 12px;
-      color: #5C4D40;
+      font-size: 11.5px;
+      color: var(--night-muted);
+    }
+
+    .print-tip strong {
+      color: var(--night-text);
     }
 
     .btn-print {
       appearance: none;
       border: none;
-      background: #B84A27;
-      color: #FAF6F0;
+      background: var(--night-ember);
+      color: #F5F2EB;
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
       cursor: pointer;
       letter-spacing: 0.01em;
     }
 
     .btn-print:hover {
-      background: #9E3D1F;
+      background: #BE411E;
     }
 
     /* =========================================================================
-       LIENZO DE CADA HOJA TAMAÑO CARTA (8.5in x 11in)
+       LIENZO TAMAÑO CARTA (8.5in x 11in) — DOBLED
        ========================================================================= */
     .menu-page {
       width: var(--page-width);
       height: var(--page-height);
       position: relative;
       overflow: hidden;
-      padding: 0.44in 0.48in;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.18);
-    }
-
-    .page-frame {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 0.28in 0.30in;
-      position: relative;
-      z-index: 1;
-    }
-
-    .day-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      padding: 8px 0 6px;
-    }
-
-    /* Precios alineados sin líneas de puntos */
-    .price-tag {
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-weight: 700;
-    }
-
-    /* =========================================================================
-       PÁGINA 1 — TURNO DÍA (COMIDA CORRIDA)
-       ========================================================================= */
-    .page-day {
-      background-color: var(--day-bg);
-      color: var(--day-text);
-    }
-
-    /* Fondo botánico sutil de hojas rellenas para Turno Día (no estorba la lectura) */
-    .page-day::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.15;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3Cg transform='translate(22 20) rotate(-20)'%3E%3Cpath d='M18 3C28 11 32 23 28 36C15 39 4 30 2 18C2 9 10 4 18 3Z' fill='%233E5C3A'/%3E%3Cpath d='M17 7C17 19 19 29 26 40' stroke='%23FAF6F0' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M17 16L23 13M18 23L11 20' stroke='%23FAF6F0' stroke-width='1.1' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(106 94) rotate(18)'%3E%3Cpath d='M20 4C20 18 20 34 20 46' stroke='%233E5C3A' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M20 15C11 13 6 6 10 2C16 2 20 8 20 15Z' fill='%233E5C3A'/%3E%3Cpath d='M20 24C29 22 34 15 30 10C24 10 20 17 20 24Z' fill='%233E5C3A'/%3E%3Cpath d='M20 32C11 31 6 24 9 19C15 19 20 25 20 32Z' fill='%233E5C3A'/%3E%3C/g%3E%3Cg transform='translate(122 20) rotate(30)'%3E%3Cpath d='M11 2C18 7 20 16 16 24C8 26 2 20 1 12C1 7 6 3 11 2Z' fill='%23B84A27' fill-opacity='0.72'/%3E%3Cpath d='M10 6C11 13 12 20 15 27' stroke='%23FAF6F0' stroke-width='1.1' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 180px 180px;
-      background-repeat: repeat;
-    }
-
-    /* Ramas botánicas suaves en las esquinas para enmarcar el menú de Día */
-    .page-day::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.28;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none'%3E%3Cpath d='M210 10C165 36 130 78 96 142' stroke='%233E5C3A' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M180 28C155 18 138 25 132 42C149 48 168 42 180 28Z' fill='%233E5C3A'/%3E%3Cpath d='M154 54C170 68 188 64 198 50C184 40 166 42 154 54Z' fill='%233E5C3A'/%3E%3Cpath d='M132 82C108 72 90 80 86 98C105 104 122 96 132 82Z' fill='%233E5C3A'/%3E%3Cpath d='M112 112C130 124 148 118 156 104C140 94 122 98 112 112Z' fill='%23B84A27' fill-opacity='0.75'/%3E%3Cpath d='M96 142C78 134 65 142 64 156C79 160 90 153 96 142Z' fill='%233E5C3A'/%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none'%3E%3Cpath d='M10 210C55 184 90 142 124 78' stroke='%233E5C3A' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M40 192C65 202 82 195 88 178C71 172 52 178 40 192Z' fill='%233E5C3A'/%3E%3Cpath d='M66 166C50 152 32 156 22 170C36 180 54 178 66 166Z' fill='%233E5C3A'/%3E%3Cpath d='M88 138C112 148 130 140 134 122C115 116 98 124 88 138Z' fill='%233E5C3A'/%3E%3Cpath d='M108 108C90 96 72 102 64 116C80 126 98 122 108 108Z' fill='%23B84A27' fill-opacity='0.75'/%3E%3Cpath d='M124 78C142 86 155 78 156 64C141 60 130 67 124 78Z' fill='%233E5C3A'/%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none'%3E%3Cpath d='M8 8C34 28 54 54 70 86' stroke='%233E5C3A' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M28 24C44 16 56 20 60 32C46 38 35 34 28 24Z' fill='%233E5C3A'/%3E%3Cpath d='M48 50C32 56 26 68 32 78C45 74 52 62 48 50Z' fill='%23B84A27' fill-opacity='0.7'/%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none'%3E%3Cpath d='M132 132C106 112 86 86 70 54' stroke='%233E5C3A' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M112 116C96 124 84 120 80 108C94 102 105 106 112 116Z' fill='%233E5C3A'/%3E%3Cpath d='M92 90C108 84 114 72 108 62C95 66 88 78 92 90Z' fill='%23B84A27' fill-opacity='0.7'/%3E%3C/svg%3E");
-      background-position: top right, bottom left, top left, bottom right;
-      background-size: 210px 210px, 210px 210px, 130px 130px, 130px 130px;
-      background-repeat: no-repeat;
-    }
-
-    .page-day .page-frame {
-      border: 1px solid rgba(184, 74, 39, 0.26);
-    }
-
-    .page-day .page-frame::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 0.75px solid rgba(62, 92, 58, 0.20);
-      pointer-events: none;
-    }
-
-    /* Encabezado Día */
-    .day-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding-bottom: 13px;
-      border-bottom: 1.5px solid var(--day-accent);
-      gap: 16px;
-    }
-
-    .day-brand-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .day-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 9.5pt;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--day-olive);
-    }
-
-    .day-title {
-      font-family: var(--font-serif);
-      font-size: 27pt;
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.015em;
-      color: var(--day-text);
-    }
-
-    .day-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .day-hours-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--day-olive);
-      color: #FAF6F0;
-      font-size: 9pt;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    .day-origin {
-      font-size: 8.5pt;
-      color: var(--day-muted);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    /* Bloque Destacado: Menú del Día (Especialidad) */
-    .day-featured {
-      background: var(--day-surface);
-      border: 1px solid rgba(184, 74, 39, 0.34);
-      border-left: 4px solid var(--day-accent);
-      border-radius: 6px;
-      padding: 15px 18px;
-      margin-top: 6px;
-    }
-
-    .day-featured-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-
-    .day-featured-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge-especialidad-day {
-      display: inline-block;
-      font-size: 7.5pt;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #FAF6F0;
-      background: var(--day-olive);
-      padding: 3px 8px;
-      border-radius: 3px;
-    }
-
-    .day-featured-title {
-      font-family: var(--font-serif);
-      font-size: 16.5pt;
-      font-weight: 700;
-      color: var(--day-accent);
-      line-height: 1.1;
-    }
-
-    .day-featured-sub {
-      font-size: 9pt;
-      font-weight: 600;
-      color: var(--day-muted);
-    }
-
-    .day-featured-price {
-      font-family: var(--font-serif);
-      font-size: 18pt;
-      font-weight: 700;
-      color: var(--day-text);
-    }
-
-    .day-featured-desc {
-      font-size: 9.8pt;
-      line-height: 1.45;
-      color: var(--day-text);
-    }
-
-    .day-featured-desc strong {
-      color: var(--day-accent);
-      font-weight: 700;
-    }
-
-    /* Títulos de sección Día */
-    .day-section {
-      margin-top: 4px;
-    }
-
-    .day-section-header {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--day-rule);
-      margin-bottom: 10px;
-    }
-
-    .day-section-icon {
-      width: 18px;
-      height: 18px;
-      color: var(--day-accent);
-      flex-shrink: 0;
-    }
-
-    .day-section-title {
-      font-family: var(--font-serif);
-      font-size: 13pt;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--day-accent);
-    }
-
-    .day-section-note {
-      margin-left: auto;
-      font-size: 8.5pt;
-      color: var(--day-olive);
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    /* Tabla limpia de Guisados de la Semana */
-    .guisados-list {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--day-rule);
-      border-radius: 6px;
-      overflow: hidden;
-      background: rgba(250, 246, 240, 0.90);
-    }
-
-    .guisado-row {
-      display: grid;
-      grid-template-columns: 108px 1fr 18px 1fr;
-      align-items: center;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--day-rule);
-      gap: 6px;
-    }
-
-    .guisado-row:last-child {
-      border-bottom: none;
-    }
-
-    .guisado-row:nth-child(even) {
-      background: rgba(243, 236, 225, 0.88);
-    }
-
-    .guisado-day {
-      font-size: 8.8pt;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--day-olive);
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .guisado-day::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--day-accent);
-      flex-shrink: 0;
-    }
-
-    .guisado-option {
-      font-size: 9.8pt;
-      font-weight: 500;
-      color: var(--day-text);
-      line-height: 1.32;
-    }
-
-    .guisado-sep {
-      text-align: center;
-      color: var(--day-accent);
-      font-weight: 600;
-      font-size: 10pt;
-      opacity: 0.7;
-    }
-
-    /* Bloque inferior Día (2 columnas: Fijos + Postres) */
-    .day-bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 4px;
-    }
-
-    .day-card {
-      background: rgba(243, 236, 225, 0.88);
-      border: 1px solid var(--day-rule);
-      border-radius: 6px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .day-card .day-section-header {
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-    }
-
-    .day-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(43, 33, 24, 0.08);
-    }
-
-    .day-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .day-item-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .day-item-name {
-      font-size: 10pt;
-      font-weight: 600;
-      color: var(--day-text);
-      line-height: 1.28;
-    }
-
-    .day-item-desc {
-      font-size: 8.8pt;
-      color: var(--day-muted);
-      line-height: 1.35;
-    }
-
-    .day-item-price {
-      font-size: 10.5pt;
-      color: var(--day-accent);
-    }
-
-    /* Ornamento editorial sutil Día */
-    .day-ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 10px;
-      color: var(--day-olive);
-      opacity: 0.78;
-    }
-
-    .day-ornament-line {
-      height: 1px;
-      flex: 1;
-      background: var(--day-rule);
-    }
-
-    .day-ornament-text {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 8.8pt;
-      color: var(--day-muted);
-    }
-
-    /* Pie de página Día */
-    .day-footer {
-      border-top: 1.5px solid var(--day-olive);
-      padding-top: 10px;
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 4px;
-    }
-
-    .day-footer-main {
-      font-size: 9pt;
-      font-weight: 600;
-      color: var(--day-text);
-      letter-spacing: 0.01em;
-    }
-
-    .day-footer-sub {
-      font-size: 8.3pt;
-      color: var(--day-muted);
-    }
-
-    /* =========================================================================
-       PÁGINA 2 — TURNO NOCHE (BURGERS, HOT DOGS & WINGS)
-       ========================================================================= */
-    .page-night {
       background-color: var(--night-bg);
       color: var(--night-text);
-      padding: 0.36in 0.44in;
+      padding: 0.40in 0.46in;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
     }
 
-    /* Patrón nocturno sutil de hamburguesitas y hot dogs (marca de agua) */
-    .page-night::before {
+    /* Patrón sutil de mini hamburguesas y hot dogs (marca de agua) */
+    .menu-page::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -604,12 +166,18 @@
       background-repeat: repeat;
     }
 
-    .page-night .page-frame {
-      border: 1px solid rgba(234, 179, 8, 0.28);
-      padding: 0.20in 0.25in;
+    .page-frame {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.24in 0.28in;
+      border: 1px solid rgba(234, 179, 8, 0.30);
+      position: relative;
+      z-index: 1;
     }
 
-    .page-night .page-frame::before {
+    .page-frame::before {
       content: "";
       position: absolute;
       inset: 5px;
@@ -617,12 +185,22 @@
       pointer-events: none;
     }
 
-    /* Encabezado Noche */
+    /* Precios alineados sin líneas de puntos */
+    .price-tag {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       ENCABEZADO
+       ========================================================================= */
     .night-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 8px;
+      padding-bottom: 11px;
       border-bottom: 2px solid var(--night-accent);
       gap: 16px;
     }
@@ -635,20 +213,20 @@
 
     .night-kicker {
       font-family: var(--font-urban);
-      font-size: 10.5pt;
+      font-size: 11pt;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--night-accent);
     }
 
+    /* Mantiene exactamente el formato "DobleD" */
     .night-title {
       font-family: var(--font-urban);
-      font-size: 29pt;
+      font-size: 36pt;
       font-weight: 800;
-      line-height: 0.96;
+      line-height: 0.94;
       letter-spacing: 0.02em;
-      text-transform: uppercase;
       color: var(--night-text);
     }
 
@@ -656,7 +234,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -664,31 +242,33 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 4px;
       background: var(--night-ember);
       color: #F5F2EB;
       font-family: var(--font-urban);
-      font-size: 10.5pt;
+      font-size: 11pt;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .night-tagline {
-      font-size: 8pt;
+      font-size: 8.2pt;
       color: var(--night-muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       font-weight: 600;
     }
 
-    /* Cuerpo en 2 columnas con línea divisoria */
+    /* =========================================================================
+       CUERPO EN 2 COLUMNAS CON LÍNEA DIVISORIA
+       ========================================================================= */
     .night-columns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      margin-top: 10px;
+      gap: 26px;
+      margin-top: 14px;
       flex: 1;
       position: relative;
       align-content: stretch;
@@ -709,20 +289,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 16px;
     }
 
     .night-section {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 7px;
     }
 
     .night-section-header {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding-bottom: 5px;
+      padding-bottom: 6px;
       border-bottom: 1px solid rgba(234, 179, 8, 0.36);
       gap: 2px;
     }
@@ -730,19 +310,19 @@
     .night-section-left {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .night-section-icon {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       color: var(--night-accent);
       flex-shrink: 0;
     }
 
     .night-section-title {
       font-family: var(--font-urban);
-      font-size: 14.5pt;
+      font-size: 16pt;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -752,20 +332,20 @@
     }
 
     .night-section-sub {
-      font-size: 7.3pt;
+      font-size: 7.7pt;
       font-weight: 600;
       color: var(--night-muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding-left: 23px;
+      padding-left: 26px;
     }
 
-    /* Ítems del menú nocturno */
+    /* Ítems del menú */
     .night-item {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 4px 2px;
+      gap: 3px;
+      padding: 6px 2px;
       border-bottom: 1px solid rgba(245, 242, 235, 0.08);
     }
 
@@ -777,38 +357,38 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
+      gap: 10px;
     }
 
     .night-item-name {
-      font-size: 9.4pt;
+      font-size: 10.2pt;
       font-weight: 700;
       color: var(--night-text);
-      line-height: 1.22;
+      line-height: 1.24;
     }
 
     .night-item-price {
-      font-size: 9.8pt;
+      font-size: 10.6pt;
       color: var(--night-accent);
     }
 
     .night-item-desc {
-      font-size: 8pt;
+      font-size: 8.6pt;
       color: var(--night-muted);
-      line-height: 1.3;
+      line-height: 1.38;
     }
 
-    /* Recuadro Especialidad Noche */
+    /* Recuadro Especialidad */
     .night-specialty {
       background: var(--night-surface);
       border: 1px solid rgba(234, 179, 8, 0.55);
       border-left: 3.5px solid var(--night-ember);
-      border-radius: 5px;
-      padding: 6px 10px;
+      border-radius: 6px;
+      padding: 9px 12px;
       margin-top: 2px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
     }
 
     .night-specialty-kicker {
@@ -827,26 +407,26 @@
     .badge-especialidad-night {
       display: inline-block;
       font-family: var(--font-urban);
-      font-size: 7.4pt;
+      font-size: 8pt;
       font-weight: 700;
       letter-spacing: 0.11em;
       text-transform: uppercase;
       background: var(--night-ember);
       color: #F5F2EB;
-      padding: 1.5px 6px;
+      padding: 2px 7px;
       border-radius: 3px;
     }
 
     .night-specialty .night-item-name {
       color: var(--night-accent);
-      font-size: 9.6pt;
+      font-size: 10.5pt;
     }
 
     /* Alitas y Boneless */
     .wings-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 4px;
+      gap: 6px;
       margin-top: 2px;
     }
 
@@ -854,33 +434,44 @@
       background: var(--night-surface);
       border: 1px solid var(--night-rule);
       border-radius: 5px;
-      padding: 5px 9px;
+      padding: 8px 11px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .wing-box-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
     }
 
     .wing-label {
-      font-size: 8.9pt;
+      font-size: 9.8pt;
       font-weight: 700;
       color: var(--night-text);
-      white-space: nowrap;
+    }
+
+    .wing-sub {
+      font-size: 8.3pt;
+      color: var(--night-muted);
     }
 
     .salsas-box {
       background: var(--night-surface-alt);
-      border: 1px dashed rgba(234, 179, 8, 0.35);
+      border: 1px dashed rgba(234, 179, 8, 0.36);
       border-radius: 5px;
-      padding: 6px 9px;
+      padding: 8px 11px;
       margin-top: 2px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .salsas-title {
-      font-size: 7.5pt;
+      font-size: 7.9pt;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -890,50 +481,52 @@
     .salsas-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 5px;
     }
 
     .salsa-pill {
-      font-size: 7.6pt;
+      font-size: 8pt;
       font-weight: 600;
       color: var(--night-text);
       background: rgba(245, 242, 235, 0.08);
       border: 1px solid rgba(245, 242, 235, 0.14);
-      padding: 2px 7px;
+      padding: 2.5px 8px;
       border-radius: 999px;
     }
 
     .salsas-note {
-      font-size: 7.6pt;
+      font-size: 8pt;
       font-style: italic;
       color: var(--night-muted);
     }
 
-    /* Sección Combos (ancho completo sobre el pie de página) */
+    /* =========================================================================
+       BLOQUE COMBOS (ANCHO COMPLETO 2x2 SOBRE EL PIE DE PÁGINA)
+       ========================================================================= */
     .night-combos {
-      background: rgba(37, 37, 40, 0.92);
-      border: 1px solid rgba(234, 179, 8, 0.42);
+      background: rgba(37, 37, 40, 0.94);
+      border: 1px solid rgba(234, 179, 8, 0.44);
       border-radius: 6px;
-      padding: 8px 12px;
-      margin-top: 10px;
+      padding: 10px 14px;
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .night-combos-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 4px;
-      border-bottom: 1px solid rgba(234, 179, 8, 0.28);
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(234, 179, 8, 0.30);
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .night-combos-title {
       font-family: var(--font-urban);
-      font-size: 14pt;
+      font-size: 15.5pt;
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -942,37 +535,37 @@
     }
 
     .combos-badge-save {
-      font-size: 7.4pt;
+      font-size: 7.6pt;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #1C1C1E;
       background: var(--night-accent);
-      padding: 2px 8px;
+      padding: 2.5px 9px;
       border-radius: 999px;
     }
 
     .combos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px 14px;
+      gap: 8px 14px;
     }
 
     .combo-card {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: rgba(245, 242, 235, 0.035);
-      border: 1px solid rgba(245, 242, 235, 0.08);
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 5px;
+      background: rgba(245, 242, 235, 0.04);
+      border: 1px solid rgba(245, 242, 235, 0.10);
     }
 
     .combo-info {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
       min-width: 0;
     }
 
@@ -984,67 +577,65 @@
     }
 
     .combo-name {
-      font-size: 9pt;
+      font-size: 9.8pt;
       font-weight: 700;
       color: var(--night-text);
       line-height: 1.2;
     }
 
     .combo-save-pill {
-      font-size: 6.9pt;
+      font-size: 7.2pt;
       font-weight: 700;
       color: var(--night-accent);
       background: rgba(234, 179, 8, 0.14);
-      padding: 1px 5px;
+      padding: 1.5px 6px;
       border-radius: 3px;
       white-space: nowrap;
     }
 
     .combo-desc {
-      font-size: 7.6pt;
+      font-size: 8.2pt;
       color: var(--night-muted);
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
     .combo-price {
-      font-size: 9.6pt;
+      font-size: 10.8pt;
       color: var(--night-accent);
     }
 
     .combo-featured {
-      grid-column: 1 / -1;
       background: linear-gradient(90deg, rgba(217, 78, 40, 0.22), rgba(234, 179, 8, 0.12));
-      border: 1px solid rgba(234, 179, 8, 0.52);
+      border: 1px solid rgba(234, 179, 8, 0.56);
       border-left: 3.5px solid var(--night-ember);
-      padding: 6px 10px;
-      align-items: center;
     }
 
     .combo-featured .combo-name {
       color: var(--night-accent);
-      font-size: 9.4pt;
     }
 
-    /* Pie de página Noche */
+    /* =========================================================================
+       PIE DE PÁGINA
+       ========================================================================= */
     .night-footer {
       border-top: 1.5px solid var(--night-ember);
-      padding-top: 7px;
-      margin-top: 8px;
+      padding-top: 8px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 2px;
+      gap: 3px;
     }
 
     .night-footer-main {
-      font-size: 8.6pt;
+      font-size: 8.8pt;
       font-weight: 600;
       color: var(--night-text);
     }
 
     .night-footer-sub {
-      font-size: 8pt;
+      font-size: 8.2pt;
       color: var(--night-muted);
     }
 
@@ -1057,7 +648,8 @@
        VISTA RESPONSIVA EN PANTALLA (CELULAR Y TABLET — SIN AFECTAR IMPRESIÓN)
        ========================================================================= */
     @media screen {
-      .menu-page {
+      .night-section,
+      .night-combos {
         scroll-margin-top: 76px;
       }
     }
@@ -1069,7 +661,7 @@
 
       body {
         padding: 12px 10px 36px;
-        gap: 18px;
+        gap: 14px;
         overflow-x: hidden;
         width: 100%;
       }
@@ -1078,11 +670,8 @@
         position: sticky;
         top: 8px;
         z-index: 30;
-        width: 100%;
         max-width: 680px;
-        padding: 10px 12px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.94);
+        padding: 9px 11px;
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
       }
@@ -1111,30 +700,15 @@
         border-radius: 7px;
       }
 
-      .day-body,
-      .day-brand-wrap,
       .night-brand-wrap,
-      .day-card,
-      .day-item-info,
       .night-columns,
       .night-col,
       .night-section {
         min-width: 0;
       }
-
-      .day-body {
-        justify-content: flex-start;
-        gap: 18px;
-        padding: 14px 0 8px;
-      }
     }
 
     @media screen and (max-width: 720px) {
-      .day-bottom-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
       .night-columns {
         grid-template-columns: 1fr;
         gap: 22px;
@@ -1165,26 +739,14 @@
         order: 4;
       }
 
-      .night-sec-nachos {
-        order: 5;
-      }
-
-      .night-sec-postres {
-        order: 6;
-      }
-
       .night-combos {
-        margin-top: 18px;
-        padding: 12px 14px;
+        margin-top: 20px;
+        padding: 12px;
       }
 
       .combos-grid {
         grid-template-columns: 1fr;
         gap: 8px;
-      }
-
-      .combo-card {
-        padding: 8px 10px;
       }
     }
 
@@ -1195,12 +757,12 @@
 
       .toolbar-nav {
         flex: 1;
-        gap: 6px;
+        gap: 5px;
       }
 
       .toolbar-nav a {
-        padding: 7px 11px;
-        font-size: 12.5px;
+        padding: 6px 9px;
+        font-size: 11.5px;
       }
 
       .btn-print {
@@ -1208,109 +770,24 @@
         font-size: 12px;
       }
 
-      .day-header,
       .night-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
       }
 
-      .day-meta,
       .night-meta {
         align-items: flex-start;
       }
 
-      .day-kicker {
-        font-size: 8.5pt;
-        letter-spacing: 0.1em;
-      }
-
       .night-kicker {
-        font-size: 10.5pt;
+        font-size: 10pt;
         letter-spacing: 0.1em;
-      }
-
-      .day-title {
-        font-size: clamp(1.35rem, 6vw, 2.1rem);
-        overflow-wrap: anywhere;
       }
 
       .night-title {
-        font-size: clamp(1.55rem, 7.2vw, 2.5rem);
+        font-size: clamp(2rem, 9vw, 2.8rem);
         overflow-wrap: anywhere;
-      }
-
-      .day-footer-main,
-      .day-footer-sub,
-      .night-footer-main,
-      .night-footer-sub {
-        overflow-wrap: anywhere;
-      }
-
-      .day-featured {
-        padding: 14px;
-        margin-top: 2px;
-      }
-
-      .day-featured-top {
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .day-featured-price {
-        font-size: 15.5pt;
-      }
-
-      .day-featured-desc {
-        font-size: 10pt;
-      }
-
-      .day-section-header {
-        flex-wrap: wrap;
-        row-gap: 4px;
-      }
-
-      .day-section-note {
-        margin-left: 0;
-        width: 100%;
-        padding-left: 27px;
-      }
-
-      .guisado-row {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        padding: 11px 13px;
-      }
-
-      .guisado-sep {
-        display: none;
-      }
-
-      .guisado-option {
-        font-size: 10pt;
-        padding-left: 11px;
-        position: relative;
-      }
-
-      .guisado-option::before {
-        content: "•";
-        position: absolute;
-        left: 0;
-        color: var(--day-accent);
-        font-weight: 700;
-      }
-
-      .day-item-name,
-      .night-item-name {
-        font-size: 10.5pt;
-        overflow-wrap: anywhere;
-      }
-
-      .day-item-desc,
-      .night-item-desc {
-        font-size: 9.4pt;
       }
 
       .night-section-title {
@@ -1319,35 +796,33 @@
       }
 
       .night-item-name {
-        font-size: 10pt;
+        font-size: 10.2pt;
+        overflow-wrap: anywhere;
       }
 
       .night-item-desc,
+      .wing-sub,
       .combo-desc {
-        font-size: 8.8pt;
+        font-size: 9pt;
       }
 
       .combo-name {
-        font-size: 9.8pt;
+        font-size: 10pt;
       }
 
-      .wing-label {
-        white-space: normal;
-      }
-
-      .day-ornament-text {
-        text-align: center;
-      }
-
-      .day-footer,
       .night-footer {
         margin-top: 18px;
         padding-top: 12px;
       }
+
+      .night-footer-main,
+      .night-footer-sub {
+        overflow-wrap: anywhere;
+      }
     }
 
     /* =========================================================================
-       IMPRESIÓN Y EXPORTACIÓN A PDF TAMAÑO CARTA (SIN CORTES NI PÁGINAS EXTRA)
+       IMPRESIÓN Y EXPORTACIÓN A PDF TAMAÑO CARTA (1 SOLA PÁGINA SIN CORTES)
        ========================================================================= */
     @page {
       size: letter portrait;
@@ -1378,11 +853,6 @@
         max-height: 11in;
         margin: 0 !important;
         box-shadow: none !important;
-        break-after: page;
-        page-break-after: always;
-      }
-
-      .menu-page:last-of-type {
         break-after: auto;
         page-break-after: auto;
       }
@@ -1394,8 +864,11 @@
   <!-- Barra de herramientas (solo visible en pantalla, oculta en PDF/Impresión) -->
   <div class="no-print">
     <div class="toolbar-nav">
-      <a href="#turno-dia">Turno Día</a>
-      <a href="#turno-noche">Turno Noche</a>
+      <a href="#sec-burgers">Burgers</a>
+      <a href="#sec-hotdogs">Dogos</a>
+      <a href="#sec-alitas">Alitas</a>
+      <a href="#sec-papas">Papas &amp; Nachos</a>
+      <a href="#sec-combos">Combos</a>
     </div>
     <div class="toolbar-actions">
       <span class="print-tip">PDF: Tamaño <strong>Carta</strong> · Márgenes <strong>Ninguno</strong> · Activar <strong>Gráficos de fondo</strong></span>
@@ -1404,187 +877,19 @@
   </div>
 
   <!-- =========================================================================
-       PÁGINA 1 — TURNO DÍA (COMIDA CORRIDA, 12:00 A 16:30 HRS)
+       MENÚ DOBLED — TAMAÑO CARTA (8.5in x 11in)
        ========================================================================= -->
-  <section id="turno-dia" class="menu-page page-day" aria-label="Menú Turno Día">
+  <main id="menu-dobled" class="menu-page" aria-label="Menú DobleD">
     <div class="page-frame">
 
-      <!-- ===== EDITAR: ENCABEZADO TURNO DÍA ===== -->
-      <header class="day-header">
-        <div class="day-brand-wrap">
-          <span class="day-kicker">
-            <!-- Ícono minimalista de olla/sazón -->
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 11h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-5Z" />
-              <path d="M3 11h18" />
-              <path d="M9 7c0-1.5 1.5-2 1.5-3.5" />
-              <path d="M14 7c0-1.5 1.5-2 1.5-3.5" />
-            </svg>
-            COMIDA CORRIDA · SAZÓN DE CASA
-          </span>
-          <!-- Reemplaza [NOMBRE DEL NEGOCIO], ej. DOS DÍAZ -->
-          <h1 class="day-title" data-field="businessName">[NOMBRE DEL NEGOCIO]</h1>
-        </div>
-        <div class="day-meta">
-          <span class="day-hours-pill">12:00 a 16:30 hrs</span>
-          <span class="day-origin">Cocina Tradicional · Puebla</span>
-        </div>
-      </header>
-
-      <div class="day-body">
-        <!-- ===== EDITAR: BLOQUE DESTACADO MENÚ DEL DÍA ===== -->
-        <article class="day-featured">
-          <div class="day-featured-top">
-            <div class="day-featured-title-group">
-              <span class="badge-especialidad-day">Especialidad</span>
-              <h2 class="day-featured-title">MENÚ DEL DÍA</h2>
-              <span class="day-featured-sub">Paquete Comida Corrida</span>
-            </div>
-            <span class="price-tag day-featured-price" data-price="menuDelDia">$[PRECIO]</span>
-          </div>
-          <p class="day-featured-desc">
-            <strong>Incluye:</strong> Sopa del día, arroz blanco o frijoles negros de la olla, guisado a elegir, tortillas y agua fresca.
-          </p>
-        </article>
-
-        <!-- ===== EDITAR: GUISADOS DE LA SEMANA ===== -->
-        <section class="day-section" aria-labelledby="titulo-guisados">
-          <div class="day-section-header">
-            <svg class="day-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 13a8 8 0 0 0 16 0H4Z" />
-              <path d="M2 13h20" />
-              <path d="M12 5v3" />
-              <path d="M8 6.5 9 8.5" />
-              <path d="M16 6.5 15 8.5" />
-            </svg>
-            <h2 id="titulo-guisados" class="day-section-title">Guisados de la Semana</h2>
-            <span class="day-section-note">2 opciones frescas cada día</span>
-          </div>
-
-          <div class="guisados-list">
-            <div class="guisado-row">
-              <span class="guisado-day">Lunes</span>
-              <span class="guisado-option">Pipián verde (cerdo o pollo)</span>
-              <span class="guisado-sep">|</span>
-              <span class="guisado-option">Cerdo en salsa verde</span>
-            </div>
-            <div class="guisado-row">
-              <span class="guisado-day">Martes</span>
-              <span class="guisado-option">Pipián rojo (cerdo o pollo)</span>
-              <span class="guisado-sep">|</span>
-              <span class="guisado-option">Cerdo en salsa roja</span>
-            </div>
-            <div class="guisado-row">
-              <span class="guisado-day">Miércoles</span>
-              <span class="guisado-option">Adobo de chile ancho</span>
-              <span class="guisado-sep">|</span>
-              <span class="guisado-option">Picadillo tradicional</span>
-            </div>
-            <div class="guisado-row">
-              <span class="guisado-day">Jueves</span>
-              <span class="guisado-option">Chiles rellenos capeados (queso o picadillo)</span>
-              <span class="guisado-sep">|</span>
-              <span class="guisado-option">Cerdo en salsa verde o roja</span>
-            </div>
-            <div class="guisado-row">
-              <span class="guisado-day">Viernes</span>
-              <span class="guisado-option">Pipián rojo o verde</span>
-              <span class="guisado-sep">|</span>
-              <span class="guisado-option">Adobo o Chiles rellenos</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===== EDITAR: FIJOS TODOS LOS DÍAS Y POSTRES CASEROS ===== -->
-        <div class="day-bottom-grid">
-          <section class="day-card" aria-labelledby="titulo-fijos">
-            <div class="day-section-header">
-              <svg class="day-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="8" />
-                <path d="M8.5 12.5c1.5-1.5 5.5-1.5 7 0" />
-                <path d="M10 9.5h4" />
-              </svg>
-              <h2 id="titulo-fijos" class="day-section-title">Fijos Todos los Días</h2>
-            </div>
-
-            <div class="day-item">
-              <div class="day-item-info">
-                <span class="day-item-name">Chilaquiles verdes o rojos</span>
-                <span class="day-item-desc">Con pollo deshebrado o huevo al gusto.</span>
-              </div>
-              <span class="price-tag day-item-price" data-price="chilaquiles">$[PRECIO]</span>
-            </div>
-          </section>
-
-          <section class="day-card" aria-labelledby="titulo-postres">
-            <div class="day-section-header">
-              <svg class="day-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 15h12l-1.5 4h-9L6 15Z" />
-                <path d="M8 15c0-3 1.5-5 4-5s4 2 4 5" />
-                <path d="M12 7v3" />
-              </svg>
-              <h2 id="titulo-postres" class="day-section-title">Postres Caseros</h2>
-            </div>
-
-            <div class="day-item">
-              <div class="day-item-info">
-                <span class="day-item-name">Arroz con leche</span>
-                <span class="day-item-desc">Con canela y vainilla.</span>
-              </div>
-              <span class="price-tag day-item-price" data-price="arrozConLeche">$[PRECIO]</span>
-            </div>
-
-            <div class="day-item">
-              <div class="day-item-info">
-                <span class="day-item-name">Flan casero / Cremitas poblanas</span>
-                <span class="day-item-desc">Receta tradicional de la casa.</span>
-              </div>
-              <span class="price-tag day-item-price" data-price="flanCremitas">$[PRECIO]</span>
-            </div>
-          </section>
-        </div>
-
-        <div class="day-ornament" aria-hidden="true">
-          <span class="day-ornament-line"></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-            <path d="M12 3c2 4 6 5 6 9a6 6 0 1 1-12 0c0-4 4-5 6-9Z" />
-          </svg>
-          <span class="day-ornament-text">Hecho al día con ingredientes frescos</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-            <path d="M12 3c2 4 6 5 6 9a6 6 0 1 1-12 0c0-4 4-5 6-9Z" />
-          </svg>
-          <span class="day-ornament-line"></span>
-        </div>
-      </div>
-
-      <!-- ===== EDITAR: PIE DE PÁGINA TURNO DÍA ===== -->
-      <footer class="day-footer">
-        <p class="day-footer-main">
-          Servicio en comedor · Para llevar y a domicilio · Pedidos por WhatsApp: <span data-field="phone">[TELÉFONO]</span>
-        </p>
-        <p class="day-footer-sub">
-          <span data-field="socialsAddress">[REDES / DIRECCIÓN]</span> · Aceptamos <span data-field="paymentMethods">[EFECTIVO / TRANSFERENCIA / TARJETA]</span>
-        </p>
-      </footer>
-
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       PÁGINA 2 — TURNO NOCHE (NOCTURNO · BURGERS, DOGOS, ALITAS, NACHOS & COMBOS)
-       ========================================================================= -->
-  <section id="turno-noche" class="menu-page page-night" aria-label="Menú Turno Noche">
-    <div class="page-frame">
-
-      <!-- ===== EDITAR: ENCABEZADO TURNO NOCHE ===== -->
+      <!-- ===== EDITAR: ENCABEZADO DOBLED ===== -->
       <header class="night-header">
         <div class="night-brand-wrap">
-          <span class="night-kicker">NOCTURNO · BURGERS, DOGOS, ALITAS, NACHOS &amp; COMBOS</span>
-          <!-- Reemplaza [NOMBRE DEL NEGOCIO], ej. DOS DÍAZ -->
-          <h1 class="night-title" data-field="businessName">[NOMBRE DEL NEGOCIO]</h1>
+          <span class="night-kicker">BURGERS · DOGOS · ALITAS · PAPAS &amp; NACHOS</span>
+          <h1 class="night-title" data-field="businessName">DobleD</h1>
         </div>
         <div class="night-meta">
-          <span class="night-hours-pill">18:00 a 22:30 hrs</span>
+          <span class="night-hours-pill" data-field="hours">18:00 a 22:30 hrs</span>
           <span class="night-tagline">Grill Urbano Artesanal · Puebla</span>
         </div>
       </header>
@@ -1592,11 +897,11 @@
       <!-- ===== CUERPO EN 2 COLUMNAS ===== -->
       <div class="night-columns">
 
-        <!-- COLUMNA IZQUIERDA: HAMBURGUESAS + HOT DOGS + PAPAS Y ESPECIALIDADES -->
+        <!-- COLUMNA IZQUIERDA: HAMBURGUESAS + HOT DOGS -->
         <div class="night-col">
 
           <!-- ===== EDITAR: HAMBURGUESAS ===== -->
-          <section class="night-section night-sec-burgers" aria-labelledby="titulo-hamburguesas">
+          <section id="sec-burgers" class="night-section night-sec-burgers" aria-labelledby="titulo-hamburguesas">
             <div class="night-section-header">
               <div class="night-section-left">
                 <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1611,18 +916,10 @@
 
             <div class="night-item">
               <div class="night-item-row">
-                <span class="night-item-name">Hamburguesa Clásica con Queso</span>
-                <span class="price-tag night-item-price" data-price="burgerClasica">$55</span>
+                <span class="night-item-name">Burger Clásica con Queso</span>
+                <span class="price-tag night-item-price" data-price="burgerClasica">$60</span>
               </div>
-              <p class="night-item-desc">Carne a la plancha, queso americano, lechuga, jitomate y aderezo.</p>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Hamburguesa Doble Queso &amp; Tocino</span>
-                <span class="price-tag night-item-price" data-price="burgerDobleQt">$75</span>
-              </div>
-              <p class="night-item-desc">Doble carne, doble queso fundido y tocino crujiente.</p>
+              <p class="night-item-desc">113 g, queso americano, pan tostado.</p>
             </div>
 
             <article class="night-specialty">
@@ -1630,15 +927,15 @@
                 <span class="badge-especialidad-night">Especialidad</span>
               </div>
               <div class="night-specialty-top">
-                <span class="night-item-name">★ Hamburguesa Especial Sirloin (150 g)</span>
-                <span class="price-tag night-item-price" data-price="burgerSirloin">$85</span>
+                <span class="night-item-name">★ Burger Doble Tocino</span>
+                <span class="price-tag night-item-price" data-price="burgerDobleTocino">$95</span>
               </div>
-              <p class="night-item-desc">Corte sirloin 150 g jugoso, queso fundido y vegetales frescos.</p>
+              <p class="night-item-desc">226 g, doble carne, queso americano, mozzarella y tocino.</p>
             </article>
           </section>
 
           <!-- ===== EDITAR: HOT DOGS ===== -->
-          <section class="night-section night-sec-hotdogs" aria-labelledby="titulo-hotdogs">
+          <section id="sec-hotdogs" class="night-section night-sec-hotdogs" aria-labelledby="titulo-hotdogs">
             <div class="night-section-header">
               <div class="night-section-left">
                 <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1655,15 +952,7 @@
                 <span class="night-item-name">Dogo Clásico con Tocino</span>
                 <span class="price-tag night-item-price" data-price="dogoClasico">$35</span>
               </div>
-              <p class="night-item-desc">Salchicha envuelta en tocino, jitomate, cebolla, jalapeño y aderezos.</p>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Cheese Dog</span>
-                <span class="price-tag night-item-price" data-price="cheeseDog">$40</span>
-              </div>
-              <p class="night-item-desc">Con abundante queso cheddar cremoso y tocino dorado.</p>
+              <p class="night-item-desc">Salchicha envuelta en tocino.</p>
             </div>
 
             <article class="night-specialty">
@@ -1671,56 +960,20 @@
                 <span class="badge-especialidad-night">Especialidad</span>
               </div>
               <div class="night-specialty-top">
-                <span class="night-item-name">★ Dogo Gratinado</span>
-                <span class="price-tag night-item-price" data-price="dogoGratinado">$45</span>
+                <span class="night-item-name">★ Dogo Especial Doble Queso</span>
+                <span class="price-tag night-item-price" data-price="dogoEspecial">$50</span>
               </div>
-              <p class="night-item-desc">Costra de queso gratinado al momento con tocino crujiente.</p>
+              <p class="night-item-desc">Tocino, mozzarella gratinado y cheddar.</p>
             </article>
-          </section>
-
-          <!-- ===== EDITAR: PAPAS Y ESPECIALIDADES ===== -->
-          <section class="night-section night-sec-papas" aria-labelledby="titulo-papas">
-            <div class="night-section-header">
-              <div class="night-section-left">
-                <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 10h12l-1.5 10h-9L6 10Z" />
-                  <path d="M8 10V5m4 5V4m4 6V6" />
-                </svg>
-                <h2 id="titulo-papas" class="night-section-title">Papas y Especialidades</h2>
-              </div>
-              <span class="night-section-sub">Crujientes al momento</span>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Papas a la Francesa Sencillas (120 g)</span>
-                <span class="price-tag night-item-price" data-price="papasSencillas">$30</span>
-              </div>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Papas con Queso y Tocino</span>
-                <span class="price-tag night-item-price" data-price="papasQuesoTocino">$45</span>
-              </div>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Boneless Fries</span>
-                <span class="price-tag night-item-price" data-price="bonelessFries">$85</span>
-              </div>
-              <p class="night-item-desc">150 g de boneless bañados en tu salsa + 120 g de papas.</p>
-            </div>
           </section>
 
         </div>
 
-        <!-- COLUMNA DERECHA: ALITAS Y BONELESS + NACHOS + POSTRES CASEROS -->
+        <!-- COLUMNA DERECHA: ALITAS Y BONELESS + PAPAS Y NACHOS -->
         <div class="night-col">
 
           <!-- ===== EDITAR: ALITAS Y BONELESS ===== -->
-          <section class="night-section night-sec-wings" aria-labelledby="titulo-alitas">
+          <section id="sec-alitas" class="night-section night-sec-wings" aria-labelledby="titulo-alitas">
             <div class="night-section-header">
               <div class="night-section-left">
                 <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1733,15 +986,17 @@
 
             <div class="wings-grid">
               <div class="wing-box">
-                <span class="wing-label">Orden de Alitas (6 pzas / 270 g)</span>
-                <span class="price-tag night-item-price" data-price="alitas6">$65</span>
+                <div class="wing-box-info">
+                  <span class="wing-label">Orden de Alitas (8 piezas)</span>
+                </div>
+                <span class="price-tag night-item-price" data-price="alitas8">$85</span>
               </div>
+
               <div class="wing-box">
-                <span class="wing-label">Orden de Alitas (10 pzas / 450 g)</span>
-                <span class="price-tag night-item-price" data-price="alitas10">$95</span>
-              </div>
-              <div class="wing-box">
-                <span class="wing-label">Orden de Boneless (250 g)</span>
+                <div class="wing-box-info">
+                  <span class="wing-label">Orden de Boneless</span>
+                  <span class="wing-sub">250 g de pechuga crujiente.</span>
+                </div>
                 <span class="price-tag night-item-price" data-price="boneless250">$95</span>
               </div>
             </div>
@@ -1758,25 +1013,39 @@
             </div>
           </section>
 
-          <!-- ===== EDITAR: NACHOS ===== -->
-          <section class="night-section night-sec-nachos" aria-labelledby="titulo-nachos">
+          <!-- ===== EDITAR: PAPAS Y NACHOS ===== -->
+          <section id="sec-papas" class="night-section night-sec-papas" aria-labelledby="titulo-papas">
             <div class="night-section-header">
               <div class="night-section-left">
                 <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 4L4 19h16L12 4Z" />
-                  <path d="M8.5 14.5h7" />
+                  <path d="M6 10h12l-1.5 10h-9L6 10Z" />
+                  <path d="M8 10V5m4 5V4m4 6V6" />
                 </svg>
-                <h2 id="titulo-nachos" class="night-section-title">Nachos</h2>
+                <h2 id="titulo-papas" class="night-section-title">Papas y Nachos</h2>
               </div>
-              <span class="night-section-sub">Totopos calientes con queso</span>
+              <span class="night-section-sub">Crujientes y calientes</span>
             </div>
 
             <div class="night-item">
               <div class="night-item-row">
-                <span class="night-item-name">Nachos Clásicos con Queso (90 g)</span>
+                <span class="night-item-name">Papas a la Francesa (120 g)</span>
+                <span class="price-tag night-item-price" data-price="papasFrancesa">$35</span>
+              </div>
+            </div>
+
+            <div class="night-item">
+              <div class="night-item-row">
+                <span class="night-item-name">Papas con Queso y Tocino</span>
+                <span class="price-tag night-item-price" data-price="papasQuesoTocino">$50</span>
+              </div>
+            </div>
+
+            <div class="night-item">
+              <div class="night-item-row">
+                <span class="night-item-name">Nachos Clásicos</span>
                 <span class="price-tag night-item-price" data-price="nachosClasicos">$35</span>
               </div>
-              <p class="night-item-desc">Totopos crujientes bañados en queso amarillo caliente y jalapeños.</p>
+              <p class="night-item-desc">Con queso cheddar caliente.</p>
             </div>
 
             <div class="night-item">
@@ -1784,54 +1053,15 @@
                 <span class="night-item-name">Nachos con Queso y Tocino</span>
                 <span class="price-tag night-item-price" data-price="nachosQuesoTocino">$55</span>
               </div>
-              <p class="night-item-desc">Con queso fundido y lluvia generosa de tocino crujiente.</p>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Nachos con Boneless (120 g)</span>
-                <span class="price-tag night-item-price" data-price="nachosBoneless">$85</span>
-              </div>
-              <p class="night-item-desc">Coronados con 120 g de boneless en tu salsa favorita.</p>
-            </div>
-          </section>
-
-          <!-- ===== EDITAR: POSTRES CASEROS (TURNO NOCHE) ===== -->
-          <section class="night-section night-sec-postres" aria-labelledby="titulo-postres-noche">
-            <div class="night-section-header">
-              <div class="night-section-left">
-                <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 15h12l-1.5 4h-9L6 15Z" />
-                  <path d="M8 15c0-3 1.5-5 4-5s4 2 4 5" />
-                  <path d="M12 7v3" />
-                </svg>
-                <h2 id="titulo-postres-noche" class="night-section-title">Postres Caseros</h2>
-              </div>
-              <span class="night-section-sub">El toque dulce de la casa</span>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Arroz con leche</span>
-                <span class="price-tag night-item-price" data-price="arrozConLeche">$[PRECIO]</span>
-              </div>
-              <p class="night-item-desc">Con canela y vainilla.</p>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Flan casero / Cremitas poblanas</span>
-                <span class="price-tag night-item-price" data-price="flanCremitas">$[PRECIO]</span>
-              </div>
-              <p class="night-item-desc">Receta tradicional de la casa.</p>
+              <p class="night-item-desc">Cheddar, mozzarella y tocino.</p>
             </div>
           </section>
 
         </div>
       </div>
 
-      <!-- ===== EDITAR: COMBOS (TURNO NOCHE) ===== -->
-      <section class="night-combos" aria-labelledby="titulo-combos">
+      <!-- ===== EDITAR: COMBOS ===== -->
+      <section id="sec-combos" class="night-combos" aria-labelledby="titulo-combos">
         <div class="night-combos-header">
           <div class="night-section-left">
             <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1839,74 +1069,41 @@
             </svg>
             <h2 id="titulo-combos" class="night-combos-title">Combos</h2>
           </div>
-          <span class="combos-badge-save">Ahorra hasta $20 en combo</span>
+          <span class="combos-badge-save">Ahorra hasta $30 en combo</span>
         </div>
 
         <div class="combos-grid">
           <div class="combo-card">
             <div class="combo-info">
               <div class="combo-name-row">
-                <span class="combo-name">Combo Burger Clásico</span>
-                <span class="combo-save-pill">Ahorras $10</span>
-              </div>
-              <span class="combo-desc">1 Burger Clásica + 1 Papas Sencillas</span>
-            </div>
-            <span class="price-tag combo-price" data-price="comboBurgerClasico">$75</span>
-          </div>
-
-          <div class="combo-card">
-            <div class="combo-info">
-              <div class="combo-name-row">
-                <span class="combo-name">Combo Alitas &amp; Nachos</span>
-                <span class="combo-save-pill">Ahorras $10</span>
-              </div>
-              <span class="combo-desc">6 Alitas + 1 Nachos Clásicos</span>
-            </div>
-            <span class="price-tag combo-price" data-price="comboAlitasNachos">$90</span>
-          </div>
-
-          <div class="combo-card">
-            <div class="combo-info">
-              <div class="combo-name-row">
-                <span class="combo-name">Combo Dogo &amp; Nachos</span>
-                <span class="combo-save-pill">Ahorras $10</span>
-              </div>
-              <span class="combo-desc">2 Dogos Clásicos + 1 Nachos Clásicos</span>
-            </div>
-            <span class="price-tag combo-price" data-price="comboDogoNachos">$95</span>
-          </div>
-
-          <div class="combo-card">
-            <div class="combo-info">
-              <div class="combo-name-row">
-                <span class="combo-name">Combo Sirloin Deluxe</span>
+                <span class="combo-name">Combo Burger</span>
                 <span class="combo-save-pill">Ahorras $15</span>
               </div>
-              <span class="combo-desc">1 Burger Sirloin (150 g) + 1 Papas Q&amp;T</span>
+              <span class="combo-desc">1 Burger Clásica + Papas a la Francesa</span>
             </div>
-            <span class="price-tag combo-price" data-price="comboSirloinDeluxe">$115</span>
+            <span class="price-tag combo-price" data-price="comboBurger">$80</span>
           </div>
 
           <div class="combo-card">
             <div class="combo-info">
               <div class="combo-name-row">
-                <span class="combo-name">Combo Boneless</span>
+                <span class="combo-name">Combo Dogo Doble</span>
                 <span class="combo-save-pill">Ahorras $10</span>
               </div>
-              <span class="combo-desc">250 g Boneless + 1 Papas Sencillas</span>
+              <span class="combo-desc">2 Dogos Clásicos + Nachos Clásicos</span>
             </div>
-            <span class="price-tag combo-price" data-price="comboBoneless">$115</span>
+            <span class="price-tag combo-price" data-price="comboDogoDoble">$95</span>
           </div>
 
           <div class="combo-card">
             <div class="combo-info">
               <div class="combo-name-row">
-                <span class="combo-name">Combo Botanero</span>
-                <span class="combo-save-pill">Ahorras $20</span>
+                <span class="combo-name">Combo Pollo</span>
+                <span class="combo-save-pill">Ahorras $15</span>
               </div>
-              <span class="combo-desc">10 Alitas + 1 Nachos Q&amp;T + 1 Papas Sencillas</span>
+              <span class="combo-desc">8 Alitas o 250 g Boneless + Papas a la Francesa</span>
             </div>
-            <span class="price-tag combo-price" data-price="comboBotanero">$160</span>
+            <span class="price-tag combo-price" data-price="comboPollo">$115</span>
           </div>
 
           <article class="combo-card combo-featured">
@@ -1914,16 +1111,16 @@
               <div class="combo-name-row">
                 <span class="badge-especialidad-night">Especialidad</span>
                 <span class="combo-name">★ Combo Pareja</span>
-                <span class="combo-save-pill">Ahorras $20</span>
+                <span class="combo-save-pill">Ahorras $30</span>
               </div>
-              <span class="combo-desc">1 Burger Doble Q&amp;T + 6 Alitas + 1 Nachos Q&amp;T</span>
+              <span class="combo-desc">2 Burgers Clásicas + 8 Alitas + Nachos con Queso y Tocino</span>
             </div>
-            <span class="price-tag combo-price" data-price="comboPareja">$175</span>
+            <span class="price-tag combo-price" data-price="comboPareja">$230</span>
           </article>
         </div>
       </section>
 
-      <!-- ===== EDITAR: PIE DE PÁGINA TURNO NOCHE ===== -->
+      <!-- ===== EDITAR: PIE DE PÁGINA ===== -->
       <footer class="night-footer">
         <p class="night-footer-main">
           Consumo en local · Para llevar y a domicilio · Pedidos por WhatsApp: <span data-field="phone">[TELÉFONO]</span>
@@ -1934,50 +1131,36 @@
       </footer>
 
     </div>
-  </section>
+  </main>
 
   <!-- =========================================================================
        CONFIGURACIÓN RÁPIDA (OPCIONAL)
        Deja "" (vacío) para conservar el texto escrito directamente en el HTML.
-       Si escribes un valor aquí (ej. "DOS DÍAZ" o "$95"), se actualizará
-       automáticamente en ambas páginas al abrir o imprimir el archivo.
+       Si escribes un valor aquí (ej. "222 123 4567" o "$65"), se actualizará
+       automáticamente al abrir o imprimir el archivo.
        ========================================================================= -->
   <script>
     const MENU_CONFIG = {
-      businessName: "",     // Ej: "DOS DÍAZ"
+      businessName: "",     // Por defecto en HTML: "DobleD"
+      hours: "",            // Por defecto en HTML: "18:00 a 22:30 hrs"
       phone: "",            // Ej: "222 123 4567"
-      socialsAddress: "",   // Ej: "@dosdiaz.puebla · Av. Juárez #123"
+      socialsAddress: "",   // Ej: "@dobled.puebla · Av. Juárez #123"
       paymentMethods: "",   // Ej: "Efectivo / Transferencia / Tarjeta"
       prices: {
-        // Turno Día
-        menuDelDia: "",     // Ej: "$95"
-        chilaquiles: "",    // Ej: "$85"
-        arrozConLeche: "",  // Ej: "$35"
-        flanCremitas: "",   // Ej: "$40"
-
-        // Turno Noche
-        burgerClasica: "",      // Ej: "$55"
-        burgerDobleQt: "",      // Ej: "$75"
-        burgerSirloin: "",      // Ej: "$85"
-        dogoClasico: "",        // Ej: "$35"
-        cheeseDog: "",          // Ej: "$40"
-        dogoGratinado: "",      // Ej: "$45"
-        alitas6: "",            // Ej: "$65"
-        alitas10: "",           // Ej: "$95"
-        boneless250: "",        // Ej: "$95"
-        papasSencillas: "",     // Ej: "$30"
-        papasQuesoTocino: "",   // Ej: "$45"
-        bonelessFries: "",      // Ej: "$85"
-        nachosClasicos: "",     // Ej: "$35"
-        nachosQuesoTocino: "",  // Ej: "$55"
-        nachosBoneless: "",     // Ej: "$85"
-        comboBurgerClasico: "", // Ej: "$75"
-        comboAlitasNachos: "",  // Ej: "$90"
-        comboDogoNachos: "",    // Ej: "$95"
-        comboSirloinDeluxe: "", // Ej: "$115"
-        comboBoneless: "",      // Ej: "$115"
-        comboBotanero: "",      // Ej: "$160"
-        comboPareja: ""         // Ej: "$175"
+        burgerClasica: "",     // "$60"
+        burgerDobleTocino: "", // "$95"
+        dogoClasico: "",       // "$35"
+        dogoEspecial: "",      // "$50"
+        alitas8: "",           // "$85"
+        boneless250: "",       // "$95"
+        papasFrancesa: "",     // "$35"
+        papasQuesoTocino: "",  // "$50"
+        nachosClasicos: "",    // "$35"
+        nachosQuesoTocino: "", // "$55"
+        comboBurger: "",       // "$80"
+        comboDogoDoble: "",    // "$95"
+        comboPollo: "",        // "$115"
+        comboPareja: ""        // "$230"
       }
     };
 

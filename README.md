@@ -1,9 +1,6 @@
-# Menú Editorial — Turno Día y Turno Noche
+# DobleD — Menú Editorial
 
-Menú digital responsivo (listo para celular/QR) e imprimible a **2 páginas tamaño Carta** (`8.5in × 11in`), diseñado para restaurante en Puebla:
-
-- **Página 1 — Turno Día (`12:00 a 16:30 hrs`)**: Comida Corrida tradicional.
-- **Página 2 — Turno Noche (`18:00 a 22:30 hrs`)**: Burgers, Hot Dogs & Wings.
+Menú digital responsivo (listo para celular/QR) e imprimible a **1 página tamaño Carta** (`8.5in × 11in`) para **DobleD**: Burgers, Hot Dogs, Alitas y Boneless, Papas y Nachos, y Combos.
 
 ## Ver en línea
 
@@ -13,8 +10,8 @@ Menú digital responsivo (listo para celular/QR) e imprimible a **2 páginas tam
 
 Todo el menú vive en un único archivo autocontenido: [`menu.html`](./menu.html).
 
-1. **Edición rápida (`MENU_CONFIG`)**: al final de `menu.html` puedes llenar `businessName`, `phone`, `socialsAddress`, `paymentMethods` y los valores dentro de `prices`. Mientras queden en `""`, se conserva el texto escrito en el HTML.
-2. **Edición directa**: cada sección está delimitada con comentarios `<!-- ===== EDITAR: ... ===== -->` para modificar platillos, guisados o descripciones.
+1. **Edición rápida (`MENU_CONFIG`)**: al final de `menu.html` puedes llenar `businessName`, `hours`, `phone`, `socialsAddress`, `paymentMethods` y los valores dentro de `prices`. Mientras queden en `""`, se conserva el texto escrito en el HTML.
+2. **Edición directa**: cada sección está delimitada con comentarios `<!-- ===== EDITAR: ... ===== -->` para modificar platillos, descripciones o combos.
 
 ## Exportar a PDF tamaño Carta
 
