@@ -508,15 +508,129 @@
       color: var(--night-muted);
     }
 
+    /* Ícono discreto de picante (chile) */
+    .icon-spicy {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      vertical-align: -1.5px;
+      margin-left: 2px;
+      color: var(--night-ember);
+      flex-shrink: 0;
+    }
+
+    /* Etiqueta Favorito (Burger Doble BBQ Tocino y Combo Pollo) */
+    .badge-favorito {
+      display: inline-block;
+      font-family: var(--font-urban);
+      font-size: 7.8pt;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--night-accent);
+      color: #1C1C1E;
+      padding: 1.5px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .salsas-sub {
+      font-size: 8.2pt;
+      color: var(--night-text);
+      line-height: 1.32;
+    }
+
+    /* Recuadro destacado: PERSONALIZA TU ORDEN (EXTRAS) */
+    .extras-box {
+      background: linear-gradient(135deg, rgba(217, 78, 40, 0.16), rgba(234, 179, 8, 0.08));
+      border: 1.5px solid rgba(217, 78, 40, 0.72);
+      border-left: 4px solid var(--night-ember);
+      border-radius: 6px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .extras-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(234, 179, 8, 0.30);
+      gap: 8px;
+    }
+
+    .extras-title {
+      font-family: var(--font-urban);
+      font-size: 13.5pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--night-accent);
+      line-height: 1;
+    }
+
+    .extras-pill {
+      font-size: 7pt;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: var(--night-ember);
+      color: #F5F2EB;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .extra-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+    }
+
+    .extra-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .extra-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      min-width: 0;
+    }
+
+    .extra-name {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--night-text);
+      line-height: 1.28;
+    }
+
+    .extra-desc {
+      font-size: 7.9pt;
+      color: var(--night-muted);
+      line-height: 1.25;
+    }
+
+    .extra-price {
+      font-size: 10.2pt;
+      color: var(--night-accent);
+    }
+
     /* =========================================================================
        BLOQUE COMBOS (ANCHO COMPLETO 2x2 SOBRE EL PIE DE PÁGINA)
        ========================================================================= */
     .night-combos {
-      background: rgba(37, 37, 40, 0.94);
-      border: 1px solid rgba(234, 179, 8, 0.44);
+      background: linear-gradient(180deg, rgba(37, 37, 40, 0.96), rgba(28, 28, 30, 0.96));
+      border: 1.5px solid rgba(234, 179, 8, 0.60);
       border-radius: 6px;
       padding: 10px 14px;
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -657,6 +771,7 @@
        ========================================================================= */
     @media screen {
       .night-section,
+      .extras-box,
       .night-combos {
         scroll-margin-top: 76px;
       }
@@ -731,19 +846,19 @@
         display: contents;
       }
 
-      .night-sec-burgers {
+      .night-sec-plancha {
         order: 1;
       }
 
-      .night-sec-hotdogs {
+      .night-sec-wings {
         order: 2;
       }
 
-      .night-sec-wings {
+      .night-sec-botanas {
         order: 3;
       }
 
-      .night-sec-papas {
+      .extras-box {
         order: 4;
       }
 
@@ -888,11 +1003,11 @@
   <!-- Barra de herramientas (solo visible en pantalla, oculta en PDF/Impresión) -->
   <div class="no-print">
     <div class="toolbar-nav">
-      <a href="#sec-burgers">Burgers</a>
-      <a href="#sec-hotdogs">Dogos</a>
+      <a href="#sec-plancha">Plancha</a>
       <a href="#sec-alitas">Alitas</a>
-      <a href="#sec-papas">Papas &amp; Nachos</a>
+      <a href="#sec-botanas">Botanas</a>
       <a href="#sec-combos">Combos</a>
+      <a href="#sec-extras">Extras</a>
     </div>
     <div class="toolbar-actions">
       <span class="print-tip">PDF: Tamaño <strong>Carta</strong> · Márgenes <strong>Ninguno</strong> · Activar <strong>Gráficos de fondo</strong></span>
@@ -911,7 +1026,7 @@
         <div class="header-wing header-wing-left">
           <span class="night-kicker">BURGERS · DOGOS · ALITAS</span>
           <span class="header-wing-rule" aria-hidden="true"></span>
-          <span class="night-tagline">Al carbón y a la plancha</span>
+          <span class="night-tagline">Plancha y freidora</span>
         </div>
 
         <!-- Logotipo protagonista único (contiene "DobleD" y "GRILL URBANO") -->
@@ -921,37 +1036,34 @@
             <path id="logo-arc-header" d="M 56 82 A 54 54 0 0 0 164 82" />
           </defs>
           <circle cx="110" cy="82" r="68" fill="none" stroke="#EAB308" stroke-width="4" />
-          <!-- Flama y chispas de parrilla arriba -->
           <path fill="#D94E28" d="M111 23 C117 31 122 36 121 44 C120 50 115 54 109 54 C103 54 98 49 98 42 C98 36 102 31 105 28 C105 32 108 34 109 34 C110 30 110 26 111 23 Z" />
           <path fill="#EAB308" d="M110 37 C113 41 114 44 113 48 C112 50 110 51 108 50 C106 49 106 46 107 43 C108 40 109 38 110 37 Z" />
           <polygon fill="#EAB308" points="80,38 82.5,42 87,44.5 82.5,47 80,51 77.5,47 73,44.5 77.5,42" />
           <polygon fill="#EAB308" points="140,38 142.5,42 147,44.5 142.5,47 140,51 137.5,47 133,44.5 137.5,42" />
-          <!-- Placa horizontal central limpia -->
           <rect x="24" y="61" width="172" height="40" rx="5" fill="#1C1C1E" stroke="#D94E28" stroke-width="2.5" />
           <text x="110" y="91" text-anchor="middle" font-family="'Barlow Condensed', 'Impact', sans-serif" font-weight="800" font-size="31" letter-spacing="1.4">
             <tspan fill="#F5F2EB">Doble</tspan><tspan fill="#EAB308" dx="2.5">D</tspan>
           </text>
-          <!-- Texto curvo inferior -->
           <text font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="8.6" letter-spacing="2.6" fill="#F5F2EB">
             <textPath href="#logo-arc-header" startOffset="50%" text-anchor="middle">GRILL URBANO</textPath>
           </text>
         </svg>
 
         <div class="header-wing header-wing-right">
-          <span class="night-kicker">PAPAS · NACHOS · COMBOS</span>
+          <span class="night-kicker">BOTANAS · COMBOS · EXTRAS</span>
           <span class="header-wing-rule" aria-hidden="true"></span>
           <span class="night-tagline">Puebla</span>
         </div>
       </header>
 
-      <!-- ===== CUERPO EN 2 COLUMNAS ===== -->
+      <!-- ===== CUERPO EN 2 COLUMNAS (14 PLATILLOS + EXTRAS) ===== -->
       <div class="night-columns">
 
-        <!-- COLUMNA IZQUIERDA: HAMBURGUESAS + HOT DOGS -->
+        <!-- COLUMNA IZQUIERDA: 1. BURGERS Y DOGOS + 5. PERSONALIZA TU ORDEN (EXTRAS) -->
         <div class="night-col">
 
-          <!-- ===== EDITAR: HAMBURGUESAS ===== -->
-          <section id="sec-burgers" class="night-section night-sec-burgers" aria-labelledby="titulo-hamburguesas">
+          <!-- ===== EDITAR: 1. BURGERS Y DOGOS (PLANCHA) ===== -->
+          <section id="sec-plancha" class="night-section night-sec-plancha" aria-labelledby="titulo-plancha">
             <div class="night-section-header">
               <div class="night-section-left">
                 <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -959,9 +1071,9 @@
                   <path d="M3 14h18" />
                   <path d="M4 17h16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
                 </svg>
-                <h2 id="titulo-hamburguesas" class="night-section-title">Hamburguesas</h2>
+                <h2 id="titulo-plancha" class="night-section-title">Burgers y Dogos</h2>
               </div>
-              <span class="night-section-sub">Carne de res a la plancha</span>
+              <span class="night-section-sub">A la plancha</span>
             </div>
 
             <div class="night-item">
@@ -969,60 +1081,68 @@
                 <span class="night-item-name">Burger Clásica con Queso</span>
                 <span class="price-tag night-item-price" data-price="burgerClasica">$60</span>
               </div>
-              <p class="night-item-desc">113 g, queso americano, pan tostado.</p>
             </div>
 
             <article class="night-specialty">
               <div class="night-specialty-kicker">
-                <span class="badge-especialidad-night">Especialidad</span>
+                <span class="badge-favorito">★ Favorito</span>
               </div>
               <div class="night-specialty-top">
-                <span class="night-item-name">★ Burger Doble Tocino</span>
-                <span class="price-tag night-item-price" data-price="burgerDobleTocino">$95</span>
+                <span class="night-item-name">Burger Doble BBQ Tocino</span>
+                <span class="price-tag night-item-price" data-price="burgerDobleBbq">$100</span>
               </div>
-              <p class="night-item-desc">226 g, doble carne, queso americano, mozzarella y tocino.</p>
+              <p class="night-item-desc">
+                Doble carne, doble queso, tocino y salsa BBQ o Chipotle<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg> a elegir.
+              </p>
             </article>
-          </section>
-
-          <!-- ===== EDITAR: HOT DOGS ===== -->
-          <section id="sec-hotdogs" class="night-section night-sec-hotdogs" aria-labelledby="titulo-hotdogs">
-            <div class="night-section-header">
-              <div class="night-section-left">
-                <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="8" width="18" height="8" rx="4" />
-                  <path d="M5 12c2-1.5 4 1.5 7 0s5 1.5 7 0" />
-                </svg>
-                <h2 id="titulo-hotdogs" class="night-section-title">Hot Dogs</h2>
-              </div>
-              <span class="night-section-sub">Envueltos en tocino a la plancha</span>
-            </div>
 
             <div class="night-item">
               <div class="night-item-row">
                 <span class="night-item-name">Dogo Clásico con Tocino</span>
                 <span class="price-tag night-item-price" data-price="dogoClasico">$35</span>
               </div>
-              <p class="night-item-desc">Salchicha envuelta en tocino.</p>
             </div>
 
-            <article class="night-specialty">
-              <div class="night-specialty-kicker">
-                <span class="badge-especialidad-night">Especialidad</span>
-              </div>
-              <div class="night-specialty-top">
-                <span class="night-item-name">★ Dogo Especial Doble Queso</span>
+            <div class="night-item">
+              <div class="night-item-row">
+                <span class="night-item-name">Dogo Especial Doble Queso</span>
                 <span class="price-tag night-item-price" data-price="dogoEspecial">$50</span>
               </div>
-              <p class="night-item-desc">Tocino, mozzarella gratinado y cheddar.</p>
-            </article>
+              <p class="night-item-desc">Mozzarella + cheddar.</p>
+            </div>
+          </section>
+
+          <!-- ===== EDITAR: 5. RECUADRO DESTACADO EXTRAS ===== -->
+          <section id="sec-extras" class="extras-box" aria-labelledby="titulo-extras">
+            <div class="extras-header">
+              <h2 id="titulo-extras" class="extras-title">Personaliza tu Orden</h2>
+              <span class="extras-pill">Extras</span>
+            </div>
+
+            <div class="extra-row">
+              <div class="extra-info">
+                <span class="extra-name">
+                  Baña tu Burger o Dogo en BBQ Ahumada, Cremosa de Chipotle<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg> o Búfalo<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg>
+                </span>
+              </div>
+              <span class="price-tag extra-price" data-price="extraBano">+$10</span>
+            </div>
+
+            <div class="extra-row">
+              <div class="extra-info">
+                <span class="extra-name">Salsa extra / Vasito Dip 2 oz</span>
+                <span class="extra-desc">Ideal para papas, nachos o alitas.</span>
+              </div>
+              <span class="price-tag extra-price" data-price="extraDip">+$15</span>
+            </div>
           </section>
 
         </div>
 
-        <!-- COLUMNA DERECHA: ALITAS Y BONELESS + PAPAS Y NACHOS -->
+        <!-- COLUMNA DERECHA: 2. ALITAS Y BONELESS + 3. BOTANAS -->
         <div class="night-col">
 
-          <!-- ===== EDITAR: ALITAS Y BONELESS ===== -->
+          <!-- ===== EDITAR: 2. ALITAS Y BONELESS (FREIDORA) ===== -->
           <section id="sec-alitas" class="night-section night-sec-wings" aria-labelledby="titulo-alitas">
             <div class="night-section-header">
               <div class="night-section-left">
@@ -1031,54 +1151,51 @@
                 </svg>
                 <h2 id="titulo-alitas" class="night-section-title">Alitas y Boneless</h2>
               </div>
-              <span class="night-section-sub">Preparados al momento</span>
+              <span class="night-section-sub">Freidora</span>
             </div>
 
             <div class="wings-grid">
               <div class="wing-box">
                 <div class="wing-box-info">
-                  <span class="wing-label">Orden de Alitas (8 piezas)</span>
+                  <span class="wing-label">Orden de Alitas (8 pzas)</span>
                 </div>
                 <span class="price-tag night-item-price" data-price="alitas8">$85</span>
               </div>
 
               <div class="wing-box">
                 <div class="wing-box-info">
-                  <span class="wing-label">Orden de Boneless</span>
-                  <span class="wing-sub">250 g de pechuga crujiente.</span>
+                  <span class="wing-label">Orden de Boneless (250 g)</span>
                 </div>
-                <span class="price-tag night-item-price" data-price="boneless250">$95</span>
+                <span class="price-tag night-item-price" data-price="boneless250">$105</span>
               </div>
             </div>
 
             <div class="salsas-box">
-              <span class="salsas-title">Salsas a elegir</span>
+              <p class="salsas-sub">Todas las órdenes incluyen 1 salsa a elegir:</p>
               <div class="salsas-tags">
-                <span class="salsa-pill">BBQ ahumada</span>
-                <span class="salsa-pill">Búfalo</span>
-                <span class="salsa-pill">Mango-habanero</span>
-                <span class="salsa-pill">Adobo-chipotle</span>
+                <span class="salsa-pill">BBQ Ahumada</span>
+                <span class="salsa-pill">Búfalo<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg></span>
+                <span class="salsa-pill">Cremosa de Chipotle<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg></span>
               </div>
-              <p class="salsas-note">Incluyen bastones de zanahoria, apio y aderezo.</p>
             </div>
           </section>
 
-          <!-- ===== EDITAR: PAPAS Y NACHOS ===== -->
-          <section id="sec-papas" class="night-section night-sec-papas" aria-labelledby="titulo-papas">
+          <!-- ===== EDITAR: 3. BOTANAS ===== -->
+          <section id="sec-botanas" class="night-section night-sec-botanas" aria-labelledby="titulo-botanas">
             <div class="night-section-header">
               <div class="night-section-left">
                 <svg class="night-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M6 10h12l-1.5 10h-9L6 10Z" />
                   <path d="M8 10V5m4 5V4m4 6V6" />
                 </svg>
-                <h2 id="titulo-papas" class="night-section-title">Papas y Nachos</h2>
+                <h2 id="titulo-botanas" class="night-section-title">Botanas</h2>
               </div>
-              <span class="night-section-sub">Crujientes y calientes</span>
+              <span class="night-section-sub">Para compartir o acompañar</span>
             </div>
 
             <div class="night-item">
               <div class="night-item-row">
-                <span class="night-item-name">Papas a la Francesa (120 g)</span>
+                <span class="night-item-name">Papas a la Francesa</span>
                 <span class="price-tag night-item-price" data-price="papasFrancesa">$35</span>
               </div>
             </div>
@@ -1095,7 +1212,6 @@
                 <span class="night-item-name">Nachos Clásicos</span>
                 <span class="price-tag night-item-price" data-price="nachosClasicos">$35</span>
               </div>
-              <p class="night-item-desc">Con queso cheddar caliente.</p>
             </div>
 
             <div class="night-item">
@@ -1103,14 +1219,13 @@
                 <span class="night-item-name">Nachos con Queso y Tocino</span>
                 <span class="price-tag night-item-price" data-price="nachosQuesoTocino">$55</span>
               </div>
-              <p class="night-item-desc">Cheddar, mozzarella y tocino.</p>
             </div>
           </section>
 
         </div>
       </div>
 
-      <!-- ===== EDITAR: COMBOS ===== -->
+      <!-- ===== EDITAR: 4. COMBOS ===== -->
       <section id="sec-combos" class="night-combos" aria-labelledby="titulo-combos">
         <div class="night-combos-header">
           <div class="night-section-left">
@@ -1119,7 +1234,7 @@
             </svg>
             <h2 id="titulo-combos" class="night-combos-title">Combos</h2>
           </div>
-          <span class="combos-badge-save">Ahorra hasta $30 en combo</span>
+          <span class="combos-badge-save">¡Ahorra en paquete!</span>
         </div>
 
         <div class="combos-grid">
@@ -1127,9 +1242,8 @@
             <div class="combo-info">
               <div class="combo-name-row">
                 <span class="combo-name">Combo Burger</span>
-                <span class="combo-save-pill">Ahorras $15</span>
               </div>
-              <span class="combo-desc">1 Burger Clásica + Papas a la Francesa</span>
+              <span class="combo-desc">Burger Clásica + Papas</span>
             </div>
             <span class="price-tag combo-price" data-price="comboBurger">$80</span>
           </div>
@@ -1138,35 +1252,32 @@
             <div class="combo-info">
               <div class="combo-name-row">
                 <span class="combo-name">Combo Dogo Doble</span>
-                <span class="combo-save-pill">Ahorras $10</span>
               </div>
               <span class="combo-desc">2 Dogos Clásicos + Nachos Clásicos</span>
             </div>
             <span class="price-tag combo-price" data-price="comboDogoDoble">$95</span>
           </div>
 
-          <div class="combo-card">
-            <div class="combo-info">
-              <div class="combo-name-row">
-                <span class="combo-name">Combo Pollo</span>
-                <span class="combo-save-pill">Ahorras $15</span>
-              </div>
-              <span class="combo-desc">8 Alitas o 250 g Boneless + Papas a la Francesa</span>
-            </div>
-            <span class="price-tag combo-price" data-price="comboPollo">$115</span>
-          </div>
-
           <article class="combo-card combo-featured">
             <div class="combo-info">
               <div class="combo-name-row">
-                <span class="badge-especialidad-night">Especialidad</span>
-                <span class="combo-name">★ Combo Pareja</span>
-                <span class="combo-save-pill">Ahorras $30</span>
+                <span class="badge-favorito">★ Favorito</span>
+                <span class="combo-name">Combo Pollo</span>
               </div>
-              <span class="combo-desc">2 Burgers Clásicas + 8 Alitas + Nachos con Queso y Tocino</span>
+              <span class="combo-desc">8 Alitas o Boneless con 1 salsa a elegir + Papas</span>
+            </div>
+            <span class="price-tag combo-price" data-price="comboPollo">$120</span>
+          </article>
+
+          <div class="combo-card">
+            <div class="combo-info">
+              <div class="combo-name-row">
+                <span class="combo-name">Combo Pareja</span>
+              </div>
+              <span class="combo-desc">2 Burgers Clásicas + 8 Alitas con salsa + Nachos con Queso y Tocino</span>
             </div>
             <span class="price-tag combo-price" data-price="comboPareja">$230</span>
-          </article>
+          </div>
         </div>
       </section>
 
@@ -1176,7 +1287,7 @@
           Consumo en local · Para llevar y a domicilio · Pedidos por WhatsApp: <span data-field="phone">[TELÉFONO]</span>
         </p>
         <p class="night-footer-sub">
-          Aceptamos <strong><span data-field="paymentMethods">[EFECTIVO / TRANSFERENCIA / TARJETA]</span></strong> · <span data-field="socialsAddress">[REDES / DIRECCIÓN]</span>
+          <span style="color:#EAB308;">★ Favorito</span> · <svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg> Picante · Aceptamos <strong><span data-field="paymentMethods">[EFECTIVO / TRANSFERENCIA / TARJETA]</span></strong> · <span data-field="socialsAddress">[REDES / DIRECCIÓN]</span>
         </p>
       </footer>
 
@@ -1196,19 +1307,21 @@
       paymentMethods: "",   // Ej: "Efectivo / Transferencia / Tarjeta"
       prices: {
         burgerClasica: "",     // "$60"
-        burgerDobleTocino: "", // "$95"
+        burgerDobleBbq: "",    // "$100"
         dogoClasico: "",       // "$35"
         dogoEspecial: "",      // "$50"
         alitas8: "",           // "$85"
-        boneless250: "",       // "$95"
+        boneless250: "",       // "$105"
         papasFrancesa: "",     // "$35"
         papasQuesoTocino: "",  // "$50"
         nachosClasicos: "",    // "$35"
         nachosQuesoTocino: "", // "$55"
         comboBurger: "",       // "$80"
         comboDogoDoble: "",    // "$95"
-        comboPollo: "",        // "$115"
-        comboPareja: ""        // "$230"
+        comboPollo: "",        // "$120"
+        comboPareja: "",       // "$230"
+        extraBano: "",         // "+$10"
+        extraDip: ""           // "+$15"
       }
     };
 
