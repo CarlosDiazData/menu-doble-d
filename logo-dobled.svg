@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="1024" height="1024">
+  <defs>
+    <path id="logo-arc-standalone" d="M 55 120 A 65 65 0 0 0 185 120" />
+  </defs>
+
+  <!-- Fondo carbón (ideal para avatar circular y redes sociales) -->
+  <rect width="240" height="240" fill="#1C1C1E" />
+
+  <!-- Aro exterior en amarillo mostaza -->
+  <circle cx="120" cy="120" r="84" fill="none" stroke="#EAB308" stroke-width="5" />
+
+  <!-- Flama bitono superior + chispas simétricas -->
+  <path fill="#D94E28" d="M121 48 C128 57 134 63 133 73 C132 80 126 85 119 85 C112 85 106 79 106 71 C106 64 111 58 114 54 C114 59 118 61 119 61 C120 56 120 52 121 48 Z" />
+  <path fill="#EAB308" d="M120 65 C124 70 125 74 124 78 C123 81 120 82 118 81 C115 79 115 76 117 72 C118 69 119 67 120 65 Z" />
+  <polygon fill="#EAB308" points="83,66 86,71 91,74 86,77 83,82 80,77 75,74 80,71" />
+  <polygon fill="#EAB308" points="157,66 160,71 165,74 160,77 157,82 154,77 149,74 154,71" />
+
+  <!-- Placa horizontal central limpia -->
+  <rect x="16" y="95" width="208" height="48" rx="6" fill="#1C1C1E" stroke="#D94E28" stroke-width="3" />
+  <text x="120" y="131" text-anchor="middle" font-family="'Barlow Condensed', 'Impact', 'Arial Narrow Bold', sans-serif" font-weight="800" font-size="38" letter-spacing="1.5">
+    <tspan fill="#F5F2EB">Doble</tspan><tspan fill="#EAB308" dx="3">D</tspan>
+  </text>
+
+  <!-- Texto curvo inferior -->
+  <text font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="800" font-size="10.5" letter-spacing="3.2" fill="#F5F2EB">
+    <textPath href="#logo-arc-standalone" startOffset="50%" text-anchor="middle">GRILL URBANO</textPath>
+  </text>
+</svg>

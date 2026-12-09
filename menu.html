@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DobleD — Menú</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1C1E'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23EAB308' stroke-width='3'/%3E%3Cpath fill='%23D94E28' d='M32.5 11 C36 16 38 19 37.5 23 A5.5 5.5 0 1 1 26.5 23 C26.5 19.5 28.5 16.5 30 14.5 C30 17 31.5 18 32 18 C32.3 15.5 32.3 13 32.5 11 Z'/%3E%3Crect x='8' y='25' width='48' height='15' rx='3' fill='%231C1C1E' stroke='%23D94E28' stroke-width='2'/%3E%3Ctext x='32' y='36.5' text-anchor='middle' font-family='Arial Narrow, sans-serif' font-weight='900' font-size='13' fill='%23F5F2EB'%3EDD%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Display urbano bold + sans-serif limpia con números tabulares -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -199,16 +200,31 @@
     .night-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      padding-bottom: 11px;
+      align-items: center;
+      padding-bottom: 10px;
       border-bottom: 2px solid var(--night-accent);
       gap: 16px;
+    }
+
+    .night-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 92px;
+      height: auto;
+      flex-shrink: 0;
+      display: block;
     }
 
     .night-brand-wrap {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
     .night-kicker {
@@ -776,6 +792,15 @@
         gap: 10px;
       }
 
+      .night-header-left {
+        gap: 11px;
+        width: 100%;
+      }
+
+      .brand-logo {
+        width: 72px;
+      }
+
       .night-meta {
         align-items: flex-start;
       }
@@ -884,9 +909,33 @@
 
       <!-- ===== EDITAR: ENCABEZADO DOBLED ===== -->
       <header class="night-header">
-        <div class="night-brand-wrap">
-          <span class="night-kicker">BURGERS · DOGOS · ALITAS · PAPAS &amp; NACHOS</span>
-          <h1 class="night-title" data-field="businessName">DobleD</h1>
+        <div class="night-header-left">
+          <!-- Logotipo Sello Cinta Maestra (#3) en SVG vectorial -->
+          <svg class="brand-logo" viewBox="0 0 220 164" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="logo-arc-header" d="M 56 82 A 54 54 0 0 0 164 82" />
+            </defs>
+            <circle cx="110" cy="82" r="68" fill="none" stroke="#EAB308" stroke-width="4" />
+            <!-- Flama y chispas de parrilla arriba -->
+            <path fill="#D94E28" d="M111 23 C117 31 122 36 121 44 C120 50 115 54 109 54 C103 54 98 49 98 42 C98 36 102 31 105 28 C105 32 108 34 109 34 C110 30 110 26 111 23 Z" />
+            <path fill="#EAB308" d="M110 37 C113 41 114 44 113 48 C112 50 110 51 108 50 C106 49 106 46 107 43 C108 40 109 38 110 37 Z" />
+            <polygon fill="#EAB308" points="80,38 82.5,42 87,44.5 82.5,47 80,51 77.5,47 73,44.5 77.5,42" />
+            <polygon fill="#EAB308" points="140,38 142.5,42 147,44.5 142.5,47 140,51 137.5,47 133,44.5 137.5,42" />
+            <!-- Placa horizontal central limpia -->
+            <rect x="24" y="61" width="172" height="40" rx="5" fill="#1C1C1E" stroke="#D94E28" stroke-width="2.5" />
+            <text x="110" y="91" text-anchor="middle" font-family="'Barlow Condensed', 'Impact', sans-serif" font-weight="800" font-size="31" letter-spacing="1.4">
+              <tspan fill="#F5F2EB">Doble</tspan><tspan fill="#EAB308" dx="2.5">D</tspan>
+            </text>
+            <!-- Texto curvo inferior -->
+            <text font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="8.6" letter-spacing="2.6" fill="#F5F2EB">
+              <textPath href="#logo-arc-header" startOffset="50%" text-anchor="middle">GRILL URBANO</textPath>
+            </text>
+          </svg>
+
+          <div class="night-brand-wrap">
+            <span class="night-kicker">BURGERS · DOGOS · ALITAS · PAPAS &amp; NACHOS</span>
+            <h1 class="night-title" data-field="businessName">DobleD</h1>
+          </div>
         </div>
         <div class="night-meta">
           <span class="night-hours-pill" data-field="hours">18:00 a 22:30 hrs</span>
