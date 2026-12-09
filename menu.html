@@ -381,33 +381,27 @@
     }
 
     .night-item-desc {
-      font-size: 8.6pt;
+      font-size: 8.1pt;
       color: var(--night-muted);
-      line-height: 1.38;
+      line-height: 1.32;
     }
 
-    /* Recuadro Especialidad */
+    /* Recuadro Especialidad / Favorito */
     .night-specialty {
       background: var(--night-surface);
       border: 1px solid rgba(234, 179, 8, 0.55);
       border-left: 3.5px solid var(--night-ember);
       border-radius: 6px;
-      padding: 9px 12px;
+      padding: 7px 10px;
       margin-top: 2px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-    }
-
-    .night-specialty-kicker {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      gap: 3px;
     }
 
     .night-specialty-top {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
@@ -1028,7 +1022,7 @@
       <!-- ===== EDITAR: ENCABEZADO DOBLED ===== -->
       <header class="night-header">
         <div class="header-wing header-wing-left">
-          <span class="night-kicker">BURGERS · DOGOS · ALITAS</span>
+          <span class="night-kicker">BURGERS · DOGO · ALITAS</span>
           <span class="header-wing-rule" aria-hidden="true"></span>
           <span class="night-tagline">Plancha y freidora</span>
         </div>
@@ -1060,13 +1054,13 @@
         </div>
       </header>
 
-      <!-- ===== CUERPO EN 2 COLUMNAS (14 PLATILLOS + EXTRAS) ===== -->
+      <!-- ===== CUERPO EN 2 COLUMNAS (15 PLATILLOS + EXTRAS) ===== -->
       <div class="night-columns">
 
-        <!-- COLUMNA IZQUIERDA: 1. BURGERS Y DOGOS + 5. PERSONALIZA TU ORDEN (EXTRAS) -->
+        <!-- COLUMNA IZQUIERDA: 1. BURGERS Y DOGO + 5. PERSONALIZA TU ORDEN (EXTRAS) -->
         <div class="night-col">
 
-          <!-- ===== EDITAR: 1. BURGERS Y DOGOS (PLANCHA) ===== -->
+          <!-- ===== EDITAR: 1. BURGERS Y DOGO (PLANCHA) ===== -->
           <section id="sec-plancha" class="night-section night-sec-plancha" aria-labelledby="titulo-plancha">
             <div class="night-section-header">
               <div class="night-section-left">
@@ -1075,9 +1069,9 @@
                   <path d="M3 14h18" />
                   <path d="M4 17h16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
                 </svg>
-                <h2 id="titulo-plancha" class="night-section-title">Burgers y Dogos</h2>
+                <h2 id="titulo-plancha" class="night-section-title">Burgers y Dogo</h2>
               </div>
-              <span class="night-section-sub">A la plancha</span>
+              <span class="night-section-sub">Plancha</span>
             </div>
 
             <div class="night-item">
@@ -1085,42 +1079,37 @@
                 <span class="night-item-name">Burger Clásica con Queso</span>
                 <span class="price-tag night-item-price" data-price="burgerClasica">$60</span>
               </div>
+              <p class="night-item-desc">Carne de res 1/4 lb, queso americano fundido, lechuga, jitomate y pan tostado.</p>
             </div>
 
             <article class="night-specialty">
-              <div class="night-specialty-kicker">
-                <span class="badge-favorito">★ Favorito</span>
-              </div>
               <div class="night-specialty-top">
-                <span class="night-item-name">Burger Doble BBQ Tocino</span>
+                <div class="combo-name-row">
+                  <span class="badge-favorito">★ Favorito</span>
+                  <span class="night-item-name">Burger Doble BBQ Tocino</span>
+                </div>
                 <span class="price-tag night-item-price" data-price="burgerDobleBbq">$100</span>
               </div>
-              <p class="night-item-desc">
-                Doble carne, doble queso, tocino y salsa BBQ o Chipotle<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg> a elegir.
-              </p>
+              <p class="night-item-desc">Doble carne 1/2 lb, doble queso americano, tocino, BBQ ahumada, lechuga y jitomate.</p>
             </article>
 
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Crispy Chicken Clásica (120 g)</span>
+            <article class="night-specialty">
+              <div class="night-specialty-top">
+                <div class="combo-name-row">
+                  <span class="badge-favorito">★ Favorito</span>
+                  <span class="night-item-name">Crispy Chicken Clásica</span>
+                </div>
                 <span class="price-tag night-item-price" data-price="crispyChicken">$85</span>
               </div>
-              <p class="night-item-desc">Pechuga crujiente 120 g.</p>
-            </div>
+              <p class="night-item-desc">Pechuga crujiente en suero, queso americano, aderezo de hierbas, lechuga y jitomate.</p>
+            </article>
 
             <div class="night-item">
               <div class="night-item-row">
                 <span class="night-item-name">Dogo Clásico con Tocino</span>
                 <span class="price-tag night-item-price" data-price="dogoClasico">$35</span>
               </div>
-            </div>
-
-            <div class="night-item">
-              <div class="night-item-row">
-                <span class="night-item-name">Dogo Especial Doble Queso</span>
-                <span class="price-tag night-item-price" data-price="dogoEspecial">$50</span>
-              </div>
-              <p class="night-item-desc">Mozzarella + cheddar.</p>
+              <p class="night-item-desc">Salchicha envuelta en tocino ahumado en pan suave tostado a la plancha.</p>
             </div>
           </section>
 
@@ -1133,8 +1122,16 @@
 
             <div class="extra-row">
               <div class="extra-info">
+                <span class="extra-name">Queso Extra</span>
+                <span class="extra-desc">Rebanada de americano en burger o cheddar líquido en dogo, papas o nachos.</span>
+              </div>
+              <span class="price-tag extra-price" data-price="extraQueso">+$10</span>
+            </div>
+
+            <div class="extra-row">
+              <div class="extra-info">
                 <span class="extra-name">
-                  Baña tu Burger o Dogo en BBQ Ahumada, Cremosa de Chipotle<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg> o Búfalo<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg>
+                  Baña tu Burger o Dogo en salsa BBQ Ahumada o Búfalo<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg>
                 </span>
               </div>
               <span class="price-tag extra-price" data-price="extraBano">+$10</span>
@@ -1142,8 +1139,8 @@
 
             <div class="extra-row">
               <div class="extra-info">
-                <span class="extra-name">Salsa extra / Vasito Dip 2 oz</span>
-                <span class="extra-desc">Ideal para papas, nachos o alitas.</span>
+                <span class="extra-name">Vasito Dip 2 oz</span>
+                <span class="extra-desc">Salsa extra BBQ Ahumada, Búfalo<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg> o Aderezo de Hierbas para papas, nachos o pollo.</span>
               </div>
               <span class="price-tag extra-price" data-price="extraDip">+$15</span>
             </div>
@@ -1166,6 +1163,14 @@
               <span class="night-section-sub">Freidora</span>
             </div>
 
+            <div class="salsas-box">
+              <p class="salsas-sub">Todas las órdenes incluyen 1 salsa a elegir:</p>
+              <div class="salsas-tags">
+                <span class="salsa-pill">BBQ Ahumada</span>
+                <span class="salsa-pill">Búfalo<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg></span>
+              </div>
+            </div>
+
             <div class="wings-grid">
               <div class="wing-box">
                 <div class="wing-box-info">
@@ -1179,15 +1184,6 @@
                   <span class="wing-label">Orden de Boneless (250 g)</span>
                 </div>
                 <span class="price-tag night-item-price" data-price="boneless250">$105</span>
-              </div>
-            </div>
-
-            <div class="salsas-box">
-              <p class="salsas-sub">Todas las órdenes incluyen 1 salsa a elegir:</p>
-              <div class="salsas-tags">
-                <span class="salsa-pill">BBQ Ahumada</span>
-                <span class="salsa-pill">Búfalo<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg></span>
-                <span class="salsa-pill">Cremosa de Chipotle<svg class="icon-spicy" viewBox="0 0 24 24" fill="currentColor" aria-label="Picante"><path d="M17.5 3c-.6 1.5-1.5 2.4-2.5 2.9-.7-.4-1.6-.4-2.3 0C9.4 7.7 7 12.1 4.4 16.5 3.6 17.9 4 19.6 5.3 20.5c1.2.8 2.8.6 3.9-.4 3.7-3.4 7-7.7 8.4-12.5.4-1.3.2-2.7-.4-3.7l.3-.9Z"/></svg></span>
               </div>
             </div>
           </section>
@@ -1255,19 +1251,9 @@
               <div class="combo-name-row">
                 <span class="combo-name">Combo Burger</span>
               </div>
-              <span class="combo-desc">Burger Clásica + Papas</span>
+              <span class="combo-desc">Burger Clásica + Papas a la Francesa</span>
             </div>
             <span class="price-tag combo-price" data-price="comboBurger">$80</span>
-          </div>
-
-          <div class="combo-card">
-            <div class="combo-info">
-              <div class="combo-name-row">
-                <span class="combo-name">Combo Crispy Chicken</span>
-              </div>
-              <span class="combo-desc">120 g + Papas</span>
-            </div>
-            <span class="price-tag combo-price" data-price="comboCrispyChicken">$105</span>
           </div>
 
           <div class="combo-card">
@@ -1280,13 +1266,23 @@
             <span class="price-tag combo-price" data-price="comboDogoDoble">$95</span>
           </div>
 
+          <div class="combo-card">
+            <div class="combo-info">
+              <div class="combo-name-row">
+                <span class="combo-name">Combo Crispy Chicken</span>
+              </div>
+              <span class="combo-desc">Crispy Chicken Clásica + Papas a la Francesa</span>
+            </div>
+            <span class="price-tag combo-price" data-price="comboCrispyChicken">$105</span>
+          </div>
+
           <article class="combo-card combo-featured">
             <div class="combo-info">
               <div class="combo-name-row">
                 <span class="badge-favorito">★ Favorito</span>
                 <span class="combo-name">Combo Pollo</span>
               </div>
-              <span class="combo-desc">8 Alitas o Boneless con 1 salsa a elegir + Papas</span>
+              <span class="combo-desc">8 Alitas o 250 g de Boneless con salsa + Papas a la Francesa</span>
             </div>
             <span class="price-tag combo-price" data-price="comboPollo">$120</span>
           </article>
@@ -1332,7 +1328,6 @@
         burgerDobleBbq: "",    // "$100"
         crispyChicken: "",     // "$85"
         dogoClasico: "",       // "$35"
-        dogoEspecial: "",      // "$50"
         alitas8: "",           // "$85"
         boneless250: "",       // "$105"
         papasFrancesa: "",     // "$35"
@@ -1340,10 +1335,11 @@
         nachosClasicos: "",    // "$35"
         nachosQuesoTocino: "", // "$55"
         comboBurger: "",       // "$80"
-        comboCrispyChicken: "",// "$105"
         comboDogoDoble: "",    // "$95"
+        comboCrispyChicken: "",// "$105"
         comboPollo: "",        // "$120"
         comboPareja: "",       // "$230"
+        extraQueso: "",        // "+$10"
         extraBano: "",         // "+$10"
         extraDip: ""           // "+$15"
       }
