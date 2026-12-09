@@ -736,6 +736,10 @@
       color: var(--night-accent);
     }
 
+    .combo-wide {
+      grid-column: 1 / -1;
+    }
+
     /* =========================================================================
        PIE DE PÁGINA
        ========================================================================= */
@@ -1098,6 +1102,14 @@
 
             <div class="night-item">
               <div class="night-item-row">
+                <span class="night-item-name">Crispy Chicken Clásica (120 g)</span>
+                <span class="price-tag night-item-price" data-price="crispyChicken">$85</span>
+              </div>
+              <p class="night-item-desc">Pechuga crujiente 120 g.</p>
+            </div>
+
+            <div class="night-item">
+              <div class="night-item-row">
                 <span class="night-item-name">Dogo Clásico con Tocino</span>
                 <span class="price-tag night-item-price" data-price="dogoClasico">$35</span>
               </div>
@@ -1251,6 +1263,16 @@
           <div class="combo-card">
             <div class="combo-info">
               <div class="combo-name-row">
+                <span class="combo-name">Combo Crispy Chicken</span>
+              </div>
+              <span class="combo-desc">120 g + Papas</span>
+            </div>
+            <span class="price-tag combo-price" data-price="comboCrispyChicken">$105</span>
+          </div>
+
+          <div class="combo-card">
+            <div class="combo-info">
+              <div class="combo-name-row">
                 <span class="combo-name">Combo Dogo Doble</span>
               </div>
               <span class="combo-desc">2 Dogos Clásicos + Nachos Clásicos</span>
@@ -1269,7 +1291,7 @@
             <span class="price-tag combo-price" data-price="comboPollo">$120</span>
           </article>
 
-          <div class="combo-card">
+          <div class="combo-card combo-wide">
             <div class="combo-info">
               <div class="combo-name-row">
                 <span class="combo-name">Combo Pareja</span>
@@ -1308,6 +1330,7 @@
       prices: {
         burgerClasica: "",     // "$60"
         burgerDobleBbq: "",    // "$100"
+        crispyChicken: "",     // "$85"
         dogoClasico: "",       // "$35"
         dogoEspecial: "",      // "$50"
         alitas8: "",           // "$85"
@@ -1317,6 +1340,7 @@
         nachosClasicos: "",    // "$35"
         nachosQuesoTocino: "", // "$55"
         comboBurger: "",       // "$80"
+        comboCrispyChicken: "",// "$105"
         comboDogoDoble: "",    // "$95"
         comboPollo: "",        // "$120"
         comboPareja: "",       // "$230"
